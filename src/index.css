@@ -1,0 +1,362 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Performance rules for this stylesheet (phones first):
+ *  - no filter: blur() on large layers — glows are radial-gradients
+ *  - backdrop-filter only on hover-capable, wider screens
+ *  - no infinitely repainting background animations
+ */
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-abyss font-sans text-chrome-200 antialiased;
+    overflow-x: hidden; /* fallback for browsers without overflow: clip */
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background: rgba(47, 155, 255, 0.35);
+    color: #fff;
+  }
+
+  /* Lenis (desktop only) */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #020814;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #1f7bff, #0b1f45);
+    border-radius: 999px;
+    border: 2px solid #020814;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5fd4ff;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Brushed chrome type (dark backgrounds) */
+  .text-chrome {
+    background: linear-gradient(180deg, #ffffff 0%, #e8edf4 40%, #9eabbd 70%, #e4eaf1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Chrome type with a one-time light sweep (intro wordmark).
+     Layer 1 = moving highlight band, layer 2 = brushed-chrome base; both clipped to the glyphs. */
+  .text-chrome-glint {
+    background-image: linear-gradient(105deg, transparent 38%, rgba(217, 248, 255, 0.95) 48%, #ffffff 50%, rgba(217, 248, 255, 0.95) 52%, transparent 62%),
+      linear-gradient(180deg, #ffffff 0%, #e8edf4 40%, #9eabbd 70%, #e4eaf1 100%);
+    background-size: 320% 100%, 100% 100%;
+    background-position: 115% 0, 0 0;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: chrome-glint 1.5s cubic-bezier(0.6, 0, 0.3, 1) both;
+  }
+
+  /* Deep metal type (light backgrounds) */
+  .text-steel {
+    background: linear-gradient(180deg, #0b1f45 0%, #1a428f 55%, #0b1f45 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Electric blue → cyan (static gradient: no per-frame repaint) */
+  .text-glow {
+    background: linear-gradient(100deg, #3d95ff 0%, #5fd4ff 50%, #a9f0ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(169, 240, 255, 0.45);
+  }
+
+  .serif-accent {
+    @apply font-serif font-normal italic tracking-[-0.01em];
+  }
+
+  /* Glass: solid on phones, frosted where the GPU can afford it */
+  .glass {
+    @apply border border-white/10 bg-navy-950/85;
+  }
+  @media (hover: hover) and (min-width: 768px) {
+    .glass {
+      background-color: rgba(7, 21, 48, 0.45);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+  }
+
+  .pill-label {
+    @apply inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[12px] font-medium;
+  }
+
+  .hairline {
+    background: linear-gradient(90deg, transparent, rgba(169, 240, 255, 0.35), transparent);
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(rgba(125, 185, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125, 185, 255, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-dark {
+    background-image: linear-gradient(rgba(7, 19, 43, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(7, 19, 43, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  /* Rotating conic border for featured cards (animates a custom property, compositor-friendly) */
+  .border-conic {
+    background: conic-gradient(
+      from var(--angle),
+      rgba(95, 212, 255, 0.05) 0%,
+      rgba(95, 212, 255, 0.95) 12%,
+      rgba(31, 123, 255, 0.6) 22%,
+      rgba(95, 212, 255, 0.05) 34%,
+      rgba(95, 212, 255, 0.05) 50%,
+      rgba(169, 240, 255, 0.9) 62%,
+      rgba(31, 123, 255, 0.5) 72%,
+      rgba(95, 212, 255, 0.05) 84%
+    );
+  }
+  /* the spinning border repaints every frame → only where the GPU can afford it */
+  @media (hover: hover) and (pointer: fine) {
+    .border-conic {
+      animation: conic-spin 6s linear infinite;
+    }
+  }
+
+  /* Film grain: desktop only */
+  .grain {
+    display: none;
+  }
+  @media (hover: hover) and (min-width: 1024px) {
+    .grain {
+      display: block;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+  }
+}
+
+/* Decorative loops pause while their section is off-screen (set by App via IntersectionObserver). */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ── Intro entrance keyframes ──
+   CSS (compositor) animations keep the intro silky even while the page boots behind it. */
+@keyframes intro-line {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+@keyframes intro-pop {
+  from {
+    transform: scale(0.35) rotate(-50deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes intro-ring {
+  from {
+    transform: scale(0.75) rotate(-30deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes intro-halo {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes intro-flare {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(120%) rotate(8deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes intro-up {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes intro-down {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes intro-corner {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes intro-track {
+  from {
+    letter-spacing: 0.9em;
+    opacity: 0;
+  }
+  to {
+    letter-spacing: 0.42em;
+    opacity: 1;
+  }
+}
+@keyframes intro-sweep {
+  from {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(420%) skewX(-20deg);
+  }
+}
+
+@keyframes chrome-glint {
+  from {
+    background-position: 115% 0, 0 0;
+  }
+  to {
+    background-position: -15% 0, 0 0;
+  }
+}
+
+@keyframes conic-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
