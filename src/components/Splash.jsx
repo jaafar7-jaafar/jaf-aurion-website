@@ -309,7 +309,7 @@ export default function Splash({ onDone }) {
               const rise = `intro-rise ${1.1 * Math.max(t, 0.6)}s ${EXPO} ${0.9 * t + i * 0.045}s both`;
               const glint = `chrome-glint 1.5s cubic-bezier(0.6, 0, 0.3, 1) ${1.7 * t + i * 0.07}s both`;
               return (
-                <span key={i} aria-hidden className={`inline-block ${ch === '-' ? 'text-glow' : 'text-chrome-glint'}`} style={{ animation: ch === '-' ? rise : `${rise}, ${glint}` }}>
+                <span key={i} aria-hidden className={`inline-block ${ch === '-' ? 'text-gold' : 'text-chrome-glint'}`} style={{ animation: ch === '-' ? rise : `${rise}, ${glint}` }}>
                   {ch}
                 </span>
               );

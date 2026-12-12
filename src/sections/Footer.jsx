@@ -4,6 +4,7 @@ import Magnetic from '../components/Magnetic';
 import { brand, contact, navLinks, services, socials } from '../data/content';
 import { useApp } from '../context/AppContext';
 import JABadge from '../components/JABadge';
+import JASeal from '../components/JASeal';
 import { EASE_EXPO } from '../lib/motion';
 
 export default function Footer() {
@@ -36,7 +37,7 @@ export default function Footer() {
                   aria-label={label}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel="noreferrer"
-                  className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-chrome-300 transition-all duration-500 ease-expo hover:-translate-y-1 hover:border-glow/50 hover:text-glow-100"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-chrome-300 transition-all duration-500 ease-expo hover:-translate-y-1 hover:border-gold/50 hover:text-gold-200"
                 >
                   <Icon size={18} weight="duotone" />
                 </a>
@@ -45,7 +46,7 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Footer">
-            <p className="text-[13px] font-medium text-chrome-400">Explore</p>
+            <p className="eyebrow text-gold-400">Explore</p>
             <ul className="mt-3">
               {navLinks.map((l) => (
                 <li key={l.id}>
@@ -58,7 +59,7 @@ export default function Footer() {
           </nav>
 
           <div>
-            <p className="text-[13px] font-medium text-chrome-400">Services</p>
+            <p className="eyebrow text-gold-400">Services</p>
             <ul className="mt-3">
               {services.slice(0, 7).map((s) => (
                 <li key={s.title}>
@@ -71,7 +72,7 @@ export default function Footer() {
           </div>
 
           <div className="col-span-2 md:col-span-1">
-            <p className="text-[13px] font-medium text-chrome-400">Contact</p>
+            <p className="eyebrow text-gold-400">Contact</p>
             <ul className="mt-3 text-[14px] text-chrome-300">
               <li>
                 <a href={`mailto:${contact.email}`} className="inline-flex min-h-[40px] items-center transition-colors hover:text-white">
@@ -94,10 +95,21 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* giant wordmark */}
+      {/* signature: the seal over a giant engraved wordmark */}
       <div className="relative mt-20 select-none overflow-hidden" aria-hidden>
         <motion.div
-          className="flex justify-center whitespace-nowrap pb-[0.06em] font-display text-[16vw] font-semibold leading-[0.9] tracking-[-0.05em] sm:text-[14.5vw]"
+          className="mx-auto mb-8 flex items-center justify-center gap-5 sm:mb-10 sm:gap-8"
+          initial={{ opacity: 0, scale: 0.85, rotate: -30 }}
+          whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 1.6, ease: EASE_EXPO }}
+        >
+          <span className="hairline-gold h-px w-16 sm:w-40" />
+          <JASeal className="w-[156px] sm:w-[220px]" title="" />
+          <span className="hairline-gold h-px w-16 sm:w-40" />
+        </motion.div>
+        <motion.div
+          className="flex justify-center whitespace-nowrap pb-[0.08em] font-brand text-[11.4vw] font-semibold leading-[0.95] tracking-[0.02em] sm:text-[10.6vw]"
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
@@ -106,7 +118,7 @@ export default function Footer() {
           {brand.name.split('').map((ch, i) => (
             <motion.span
               key={i}
-              className={`inline-block ${ch === '-' ? 'text-glow' : 'text-chrome'}`}
+              className={`inline-block ${ch === '-' ? 'text-gold' : 'text-chrome'}`}
               variants={{
                 hidden: { y: '100%', opacity: 0 },
                 show: { y: '0%', opacity: 1, transition: { duration: 1.2, ease: EASE_EXPO } },
@@ -123,12 +135,12 @@ export default function Footer() {
         <p className="text-[12px] text-chrome-400">
           © {year} {brand.name}. All rights reserved.
         </p>
-        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-chrome-500">Engineered with precision</p>
+        <p className="eyebrow text-[10px] text-gold-500">Engineered with precision</p>
         <Magnetic>
           <button
             type="button"
             onClick={() => scrollTo(0)}
-            className="group flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-2 pl-4 pr-2 text-[12px] text-chrome-200 transition-colors hover:border-glow/40"
+            className="group flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-2 pl-4 pr-2 text-[12px] text-chrome-200 transition-colors hover:border-gold/40"
           >
             Back to top
             <span className="grid h-7 w-7 place-items-center overflow-hidden rounded-full bg-white text-navy-900">

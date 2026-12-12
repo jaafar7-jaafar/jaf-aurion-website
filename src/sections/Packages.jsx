@@ -13,7 +13,7 @@ function Price({ tier, featured }) {
   }
   return (
     <span className="flex items-start">
-      <span className={`mr-1 mt-2 text-xl font-medium ${featured ? 'text-glow-200' : 'text-ink-400'}`}>$</span>
+      <span className={`mr-1 mt-2 text-xl font-medium ${featured ? 'text-gold-300' : 'text-ink-400'}`}>$</span>
       <span className={`font-display text-[3.4rem] font-semibold leading-none tracking-[-0.05em] ${featured ? 'text-white' : 'text-ink'}`}>{tier.price}</span>
     </span>
   );
@@ -26,8 +26,8 @@ function Tier({ tier, i }) {
       {featured && (
         <>
           <div aria-hidden className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[130%] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(31,123,255,0.55),transparent_65%)]" />
-          <span className="relative mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-ink">
-            <Crown size={12} weight="fill" className="text-aurion" /> {tier.badge || 'Recommended'}
+          <span className="relative mb-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 font-brand text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-200">
+            <Crown size={12} weight="fill" className="text-gold-300" /> {tier.badge || 'Recommended'}
           </span>
         </>
       )}
@@ -71,7 +71,7 @@ function Tier({ tier, i }) {
     >
       {featured ? (
         <div className="relative h-full overflow-hidden rounded-[28px] p-px shadow-[0_40px_90px_-30px_rgba(31,123,255,0.7)]">
-          <div aria-hidden className="border-conic absolute inset-[-60%]" />
+          <div aria-hidden className="border-conic-gold absolute inset-[-60%]" />
           <div className="relative h-full">{body}</div>
         </div>
       ) : (
@@ -93,7 +93,7 @@ export default function Packages() {
           theme="light"
           align="center"
           label="Packages"
-          title={[{ text: 'Honest prices,' }, { br: true }, { text: 'premium', className: 'serif-accent text-aurion-600 pr-[0.05em]' }, { text: 'results.' }]}
+          title={[{ text: 'Honest prices,' }, { br: true }, { text: 'premium', className: 'serif-accent text-gold-deep pr-[0.05em]' }, { text: 'results.' }]}
           desc={`Projects start from $${startingPrice}. Bigger builds get a clear, fixed quote after a free call — so you know the full price before we start.`}
         />
 

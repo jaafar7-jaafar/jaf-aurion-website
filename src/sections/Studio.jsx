@@ -13,7 +13,7 @@ const MANIFESTO = [
   { t: 'We are a studio of designers and engineers who turn ambitious ideas into' },
   { t: 'beautiful,', serif: true },
   { t: 'high-performing products. No templates, no shortcuts —' },
-  { t: 'just craft,', serif: true },
+  { t: 'just craft,', serif: 'gold' },
   { t: 'speed and results you can measure.' },
 ];
 
@@ -56,7 +56,7 @@ export default function Studio() {
         >
           {MANIFESTO.map((seg, si) =>
             seg.t.split(' ').map((w, wi) => (
-              <span key={`${si}-${wi}`} data-word className={`inline-block ${seg.serif ? 'serif-accent text-aurion-600' : ''}`}>
+              <span key={`${si}-${wi}`} data-word className={`inline-block ${seg.serif === 'gold' ? 'serif-accent text-gold-deep' : seg.serif ? 'serif-accent text-aurion-600' : ''}`}>
                 {w}
                 {' '}
               </span>

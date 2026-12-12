@@ -115,6 +115,29 @@
     color: transparent;
   }
 
+  /* Champagne gold foil (the seal's metal) */
+  .text-gold {
+    background: linear-gradient(180deg, #f6ecd4 0%, #e3c88f 38%, #b08d4f 68%, #ecd9ab 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gold-deep {
+    background: linear-gradient(180deg, #8c6d36 0%, #b08d4f 50%, #6b5228 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Engraved small caps (Cinzel) — section eyebrows, seal-style labels */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-brand text-[11px] font-semibold uppercase tracking-[0.28em];
+  }
+
+  .hairline-gold {
+    background: linear-gradient(90deg, transparent, rgba(201, 169, 106, 0.55), transparent);
+  }
+
   .text-outline {
     color: transparent;
     -webkit-text-stroke: 1.5px rgba(169, 240, 255, 0.45);
@@ -181,9 +204,24 @@
       rgba(95, 212, 255, 0.05) 84%
     );
   }
+  /* featured pricing card: the seal's gold chasing the brand blue */
+  .border-conic-gold {
+    background: conic-gradient(
+      from var(--angle),
+      rgba(201, 169, 106, 0.08) 0%,
+      rgba(236, 217, 171, 0.95) 12%,
+      rgba(201, 169, 106, 0.5) 22%,
+      rgba(31, 123, 255, 0.08) 34%,
+      rgba(31, 123, 255, 0.08) 50%,
+      rgba(95, 212, 255, 0.85) 62%,
+      rgba(31, 123, 255, 0.5) 72%,
+      rgba(201, 169, 106, 0.08) 84%
+    );
+  }
   /* the spinning border repaints every frame → only where the GPU can afford it */
   @media (hover: hover) and (pointer: fine) {
-    .border-conic {
+    .border-conic,
+    .border-conic-gold {
       animation: conic-spin 6s linear infinite;
     }
   }

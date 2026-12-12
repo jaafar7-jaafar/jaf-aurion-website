@@ -35,10 +35,10 @@ export default function Hero() {
         style={{ y: contentY, opacity: contentOpacity }}
       >
         <motion.div style={{ scale: emblemScale, rotate: emblemRotate }}>
-          <LogoEmblem ref={emblemRef} play={ready} className="w-[132px] xs:w-[150px] sm:w-[190px] lg:w-[210px]" />
+          <LogoEmblem ref={emblemRef} play={ready} className="w-[196px] xs:w-[216px] sm:w-[260px] lg:w-[290px]" />
         </motion.div>
 
-        <motion.div {...fade(0.55)} className="mt-10 sm:mt-12">
+        <motion.div {...fade(0.55)} className="mt-9 sm:mt-11">
           <span className="pill-label border-white/15 bg-white/[0.06] text-chrome-100">
             <span className="relative flex h-2 w-2">
               <span className="absolute inset-0 animate-ping2 rounded-full bg-emerald-400" />
@@ -56,7 +56,7 @@ export default function Hero() {
             stagger={0.08}
             segments={[
               { text: 'We build' },
-              { text: 'brilliant', className: 'serif-accent text-chrome pr-[0.06em] tracking-[-0.02em]' },
+              { text: 'brilliant', className: 'serif-accent text-gold pr-[0.06em] tracking-[-0.02em]' },
               { br: true },
               { text: 'digital products.' },
             ]}

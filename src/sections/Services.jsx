@@ -38,7 +38,7 @@ function DesktopServices() {
                 onClick={() => setActive(i)}
                 className="group flex w-full items-center gap-6 py-5 text-left"
               >
-                <span className={`serif-accent w-8 text-xl transition-colors duration-500 ${on ? 'text-glow-300' : 'text-chrome-500'}`}>{String(i + 1).padStart(2, '0')}</span>
+                <span className={`serif-accent w-8 text-xl transition-colors duration-500 ${on ? 'text-gold-300' : 'text-chrome-500'}`}>{String(i + 1).padStart(2, '0')}</span>
                 <span
                   className={`flex-1 font-display text-[2.6rem] font-semibold leading-none tracking-[-0.035em] transition-all duration-500 ease-expo xl:text-5xl ${
                     on ? 'translate-x-3 text-white' : 'text-chrome-500 group-hover:text-chrome-200'

@@ -3,7 +3,7 @@
   "private": true,
   "description": "Generates the JAF-AURION JA monogram and identity kit (outlined SVG/PNG + mockups).",
   "scripts": {
-    "build": "node monogram.js && node export.js ../../assets-source/ja-logo && node seal.js ../../assets-source/ja-logo && node board.js ../../assets-source/ja-logo && node usage.js ../../assets-source/ja-logo/usage ../../public/brand"
+    "build": "node monogram.js && node export.js ../../assets-source/ja-logo && node seal.js ../../assets-source/ja-logo ../../src/components/sealPaths.js && node board.js ../../assets-source/ja-logo && node usage.js ../../assets-source/ja-logo/usage ../../public/brand"
   },
   "dependencies": {
     "@fontsource/cinzel": "^5.2.5",

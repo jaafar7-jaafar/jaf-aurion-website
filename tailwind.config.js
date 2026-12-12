@@ -37,6 +37,17 @@ module.exports = {
           500: '#5a6577',
           600: '#3c4657',
         },
+        /* champagne gold — sampled from the brand seal; used sparingly as the "signature" accent */
+        gold: {
+          DEFAULT: '#c9a96a',
+          100: '#f6ecd4',
+          200: '#ecd9ab',
+          300: '#dcc08a',
+          400: '#c9a96a',
+          500: '#b08d4f',
+          600: '#8c6d36',
+          700: '#6b5228',
+        },
         pearl: {
           DEFAULT: '#edf1f7',
           50: '#fbfcfe',
@@ -91,6 +102,7 @@ module.exports = {
         'spin-slow': 'spin 22s linear infinite',
         'spin-slower': 'spin 48s linear infinite',
         'spin-rev': 'spin 34s linear infinite reverse',
+        'spin-seal': 'spin 80s linear infinite',
         ping2: 'ping2 2s cubic-bezier(0,0,.2,1) infinite',
         breathe: 'breathe 5s ease-in-out infinite',
         dash: 'dash 1.6s linear infinite',

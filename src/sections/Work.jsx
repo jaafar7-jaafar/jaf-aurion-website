@@ -30,7 +30,7 @@ function ProjectCard({ p, i, total }) {
         <div className="flex items-center justify-between gap-3 text-[12px] text-chrome-400">
           <span className="flex items-center gap-2.5">
             <span>
-              <span className="serif-accent text-base text-glow-300">{String(i + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
+              <span className="serif-accent text-base text-gold-300">{String(i + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
             </span>
             <span className="rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] font-medium text-chrome-100">{p.category}</span>
           </span>

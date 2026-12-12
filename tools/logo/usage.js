@@ -21,12 +21,19 @@ const lockup = (cx, cy, s, c, sub) => `<g transform="translate(${cx} ${cy}) scal
 // stacked lockup: mark over name, centred at cx, top at y, total height ≈ 200*s
 const stacked = (cx, y, s, c, sub) => `<g transform="translate(${cx} ${y}) scale(${s})"><g transform="translate(${-F.w / 2} 0)"><path d="${F.d}" fill="${c}"/></g><g transform="translate(${-F.wordW / 2} 160)"><path d="${F.word}" fill="${c}"/></g><rect x="${-F.wordW / 2}" y="170" width="${F.wordW}" height="0.55" fill="${sub}"/><g transform="translate(${-F.tagW / 2} 186)"><path d="${F.tag}" fill="${sub}"/></g></g>`;
 const line = (str, size, track, cx, y, c) => { const t = text(str, size, track); return `<g transform="translate(${cx - t.w / 2} ${y})"><path d="${t.d}" fill="${c}"/></g>`; };
+// brand seal (gold rings + lettering around a navy lens with the white mark), centred on (x, y), outer radius ≈ rPx
+const SCX = F.wc / 2, SCY = F.h / 2;
+const GOLDGRAD = `<linearGradient id="gf" gradientUnits="userSpaceOnUse" x1="0" y1="${SCY - 100}" x2="0" y2="${SCY + 100}"><stop offset="0" stop-color="#f6ecd4"/><stop offset="0.4" stop-color="#dcc08a"/><stop offset="0.7" stop-color="#a8854a"/><stop offset="1" stop-color="#ecd9ab"/></linearGradient><radialGradient id="lens" gradientUnits="userSpaceOnUse" cx="${SCX}" cy="${SCY - 22}" r="80"><stop offset="0" stop-color="#12306a"/><stop offset="0.6" stop-color="#071530"/><stop offset="1" stop-color="#030a18"/></radialGradient>`;
+const sealMark = (x, y, rPx, ink = WHITE, lens = true) => { const k = rPx / 97; return `<defs>${GOLDGRAD}</defs><g transform="translate(${x} ${y}) scale(${k}) translate(${-SCX} ${-SCY})">${lens ? `<circle cx="${SCX}" cy="${SCY}" r="70" fill="url(#lens)"/>` : ''}<path d="${F.seal.rings}" fill="url(#gf)"/><path d="${F.seal.txt}" fill="url(#gf)"/><g transform="translate(${SCX} ${SCY}) scale(0.9) translate(${-SCX} ${-SCY})"><path d="${F.dc}" fill="${ink}"/></g></g>`; };
 const SERVICES = 'WEBSITES  ·  WEB APPS  ·  SAAS  ·  POS SYSTEMS  ·  SEO';
 const svg = (w, h, body, transparent = false) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${transparent ? '' : bgNavy(w, h)}${body}</svg>`;
 
 const pack = {
   // social
   'social/profile-avatar-1080.png': [1080, 1080, markC(540, 540, 420, WHITE, true)],
+  // Instagram / WhatsApp / TikTok avatar — the seal fills the circular crop
+  'social/profile-avatar-seal-1080.png': [1080, 1080, sealMark(540, 540, 478)],
+  'social/profile-avatar-seal-gold-on-black-1080.png': [1080, 1080, `<rect width="1080" height="1080" fill="#0b0b0c"/>` + sealMark(540, 540, 478, 'url(#gf)', false), true],
   'social/instagram-post-1080x1080.png': [1080, 1080, stacked(540, 230, 2.6, WHITE, SILVER) + line(SERVICES, 22, 3, 540, 950, GOLD)],
   'social/instagram-portrait-1080x1350.png': [1080, 1350, stacked(540, 320, 2.6, WHITE, SILVER) + line(SERVICES, 22, 3, 540, 1110, GOLD)],
   'social/story-1080x1920.png': [1080, 1920, stacked(540, 620, 2.65, WHITE, SILVER) + line(SERVICES, 22, 3, 540, 1500, GOLD) + line('JAF-AURION.VERCEL.APP', 24, 6, 540, 1760, SILVER)],

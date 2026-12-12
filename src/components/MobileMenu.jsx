@@ -83,7 +83,7 @@ export default function MobileMenu({ active, origin, onNavigate, onClose }) {
                       onClick={onNavigate(l.id)}
                       className="group flex origin-bottom-left items-center gap-4 rounded-2xl py-1.5 active:opacity-70"
                     >
-                      <span className={`serif-accent w-7 text-[17px] ${on ? 'text-glow' : 'text-chrome-500'}`}>{String(i + 1).padStart(2, '0')}</span>
+                      <span className={`serif-accent w-7 text-[17px] ${on ? 'text-gold' : 'text-chrome-500'}`}>{String(i + 1).padStart(2, '0')}</span>
                       <span
                         className={`font-display text-[clamp(2.1rem,10.5vw,3.4rem)] font-semibold leading-[1.04] tracking-[-0.045em] ${
                           on ? 'text-glow' : 'text-white'

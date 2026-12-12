@@ -34,7 +34,7 @@ function Dial({ progress, step }) {
             transition={{ duration: 0.45, ease: EASE_EXPO }}
           >
             <span className="serif-accent block text-7xl leading-none text-white">0{step + 1}</span>
-            <span className="mt-1 block text-[13px] uppercase tracking-[0.2em] text-glow-300">{current.title}</span>
+            <span className="mt-1 block font-brand text-[12px] font-semibold uppercase tracking-[0.24em] text-gold-300">{current.title}</span>
           </motion.div>
         </AnimatePresence>
       </div>
