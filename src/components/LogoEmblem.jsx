@@ -1,6 +1,7 @@
 import { forwardRef, useEffect } from 'react';
 import { motion, useSpring } from 'framer-motion';
-import { EASE_EXPO, asset } from '../lib/motion';
+import { EASE_EXPO } from '../lib/motion';
+import JABadge from './JABadge';
 
 /**
  * Chrome emblem with pointer tilt (desktop), instrument rings, an orbiting light,
@@ -56,14 +57,7 @@ const LogoEmblem = forwardRef(function LogoEmblem({ play = true, className = '' 
 
       <div className="absolute inset-0 animate-float">
         <motion.div className="relative h-full w-full" style={{ rotateX: rx, rotateY: ry }}>
-          <img
-            src={asset('/brand/logo-480.webp')}
-            alt="JAF-AURION emblem"
-            className="h-full w-full rounded-full shadow-[0_30px_90px_-25px_rgba(31,123,255,0.85)]"
-            draggable="false"
-            width="720"
-            height="720"
-          />
+          <JABadge mark={70} title="JAF-AURION emblem" className="h-full w-full shadow-[0_30px_90px_-25px_rgba(31,123,255,0.85),inset_0_1px_0_rgba(255,255,255,0.14),0_0_0_1px_rgba(255,255,255,0.12)]" />
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden>
             <div className="absolute inset-y-0 left-0 w-1/4 animate-sheen bg-gradient-to-r from-transparent via-white/40 to-transparent" />
           </div>

@@ -6,7 +6,8 @@ import Counter from '../components/Counter';
 import Button from '../components/Button';
 import { Label } from '../components/SectionHeading';
 import { stats, industries } from '../data/content';
-import { EASE_EXPO, asset } from '../lib/motion';
+import JABadge from '../components/JABadge';
+import { EASE_EXPO } from '../lib/motion';
 
 const MANIFESTO = [
   { t: 'We are a studio of designers and engineers who turn ambitious ideas into' },
@@ -44,7 +45,7 @@ export default function Studio() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Label theme="light">Who we are</Label>
           <span className="flex items-center gap-3 text-[13px] text-ink-500">
-            <img src={asset('/brand/logo-96.webp')} alt="" className="h-7 w-7 rounded-full" />
+            <JABadge title="" className="h-7 w-7" />
             JAF-AURION · est. for ambitious brands
           </span>
         </div>

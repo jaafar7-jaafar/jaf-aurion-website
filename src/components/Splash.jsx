@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useTransform, animate } from 'framer-motion';
-import { EASE_EXPO, EASE_IN_OUT, asset } from '../lib/motion';
+import { EASE_EXPO, EASE_IN_OUT } from '../lib/motion';
+import { JA_D, JA_VIEWBOX } from './JAMark';
 
 /*
  * ─────────────────────────────────────────────────────────────
@@ -35,6 +36,77 @@ const DUST = Array.from({ length: 18 }, (_, i) => ({
   delay: `${((i * 0.71) % 5).toFixed(2)}s`,
   duration: `${4.5 + (i % 5) * 0.7}s`,
 }));
+
+/*
+ * The JA monogram reveal — "engrave, then cast":
+ *   1. a hairline of light engraves the letter contours,
+ *   2. chrome pours into the engraving (fill rises from the base),
+ *   3. a sheen of light sweeps across, a soft blue bloom settles behind,
+ *   4. the mark gives a tiny "settle" pulse.
+ */
+function SplashMark({ t }) {
+  const id = useId().replace(/:/g, '');
+  const engraveDelay = 0.5 * t;
+  const engraveDur = 1.5 * Math.max(t, 0.5);
+  const castDelay = engraveDelay + engraveDur * 0.62;
+  const castDur = 0.9 * Math.max(t, 0.5);
+  const done = castDelay + castDur;
+
+  return (
+    <div className="absolute inset-[15%]">
+      {/* blue bloom behind */}
+      <svg viewBox={JA_VIEWBOX} className="absolute inset-0 h-full w-full overflow-visible" style={css('intro-fade', 1, done - 0.3, 'ease-out')} aria-hidden>
+        <defs>
+          <filter id={`${id}-bloom`} x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="5" />
+          </filter>
+        </defs>
+        <path d={JA_D} fill="#1f7bff" opacity="0.6" filter={`url(#${id}-bloom)`} />
+      </svg>
+
+      <svg viewBox={JA_VIEWBOX} className="absolute inset-0 h-full w-full overflow-visible" role="img" aria-label="JAF-AURION" style={css('ja-settle', 0.9, done - 0.05, INOUT)}>
+        <defs>
+          <linearGradient id={`${id}-chrome`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="0.45" stopColor="#eef3f9" />
+            <stop offset="0.7" stopColor="#b9c7d8" />
+            <stop offset="1" stopColor="#f2f6fb" />
+          </linearGradient>
+          {/* the pour: a rising mask */}
+          <mask id={`${id}-pour`} maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="150">
+            <rect x="-20" y="-20" width="140" height="150" fill="#fff" style={{ transformBox: 'view-box', transformOrigin: '0 105px', ...css('ja-pour', castDur, castDelay, INOUT) }} />
+          </mask>
+          <linearGradient id={`${id}-band`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.5" stopColor="#fff" stopOpacity="1" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <mask id={`${id}-sheen`} maskUnits="userSpaceOnUse" x="-60" y="-40" width="220" height="190">
+            <g transform="skewX(-18)">
+              <rect x="0" y="-40" width="22" height="190" fill={`url(#${id}-band)`} style={css('ja-sheen', 1.2, done + 0.05, INOUT)} />
+            </g>
+          </mask>
+        </defs>
+
+        {/* 1 · engraving */}
+        <path
+          d={JA_D}
+          fill="none"
+          stroke="#a9f0ff"
+          strokeWidth="0.7"
+          pathLength="1"
+          strokeDasharray="1 1"
+          style={css('ja-draw', engraveDur, engraveDelay, INOUT)}
+        />
+        {/* 2 · chrome cast */}
+        <path d={JA_D} fill={`url(#${id}-chrome)`} mask={`url(#${id}-pour)`} />
+        {/* 3 · sheen */}
+        <path d={JA_D} fill="#ffffff" mask={`url(#${id}-sheen)`} opacity="0.95" />
+      </svg>
+    </div>
+  );
+}
+
 
 const DOOR = { duration: 1.15, ease: EASE_IN_OUT, delay: 0.22 };
 const FADE_OUT = (duration = 0.3) => ({ opacity: 0, transition: { duration, ease: EASE_IN_OUT } });
@@ -78,18 +150,14 @@ export default function Splash({ onDone }) {
     const finish = () => {
       if (done.current || !alive) return;
       done.current = true;
-      // Measure where the hero emblem lives so the intro emblem can fly into it.
+      // The hero emblem is the same badge (lens + monogram): measure it so the intro emblem can fly into it.
       const hero = document.querySelector('[data-hero-emblem]');
       const stage = stageRef.current;
       if (hero && stage) {
         const a = stage.getBoundingClientRect();
         const b = hero.getBoundingClientRect();
         if (a.width > 0 && b.width > 0) {
-          setFlight({
-            x: b.left + b.width / 2 - (a.left + a.width / 2),
-            y: b.top + b.height / 2 - (a.top + a.height / 2),
-            scale: b.width / a.width,
-          });
+          setFlight({ x: b.left + b.width / 2 - (a.left + a.width / 2), y: b.top + b.height / 2 - (a.top + a.height / 2), scale: b.width / a.width });
         }
       }
       try {
@@ -123,7 +191,7 @@ export default function Splash({ onDone }) {
         opacity: [1, 1, 0],
         transition: { duration: 1.15, ease: EASE_IN_OUT, delay: 0.15, opacity: { duration: 1.4, times: [0, 0.82, 1], delay: 0.15 } },
       }
-    : { scale: 1.5, opacity: 0, transition: { duration: 0.8, ease: EASE_IN_OUT } };
+    : { scale: 1.18, y: -18, opacity: 0, transition: { duration: 0.9, ease: EASE_IN_OUT, delay: 0.12 } };
 
   return (
     <motion.div className="pointer-events-none fixed inset-0 z-[100] overflow-hidden" role="status" aria-label="Loading JAF-AURION">
@@ -220,24 +288,13 @@ export default function Splash({ onDone }) {
           </div>
         </motion.div>
 
-        {/* the emblem itself — flies into the hero on exit */}
+        {/* the JA mark — written in one stroke of light */}
         <motion.div className="absolute inset-0" exit={emblemExit}>
-          <div className="absolute inset-0" style={css('intro-pop', 1.6 * t, 0.45 * t)}>
-            <img
-              src={asset('/brand/logo-480.webp')}
-              alt=""
-              className="h-full w-full rounded-full shadow-[0_24px_70px_-18px_rgba(31,123,255,0.9)]"
-              draggable="false"
-              width="480"
-              height="480"
-            />
-            <div aria-hidden className="absolute inset-0 overflow-hidden rounded-full">
-              <div
-                className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/55 to-transparent"
-                style={css('intro-sweep', 1.3, 1.35 * t, INOUT)}
-              />
-            </div>
+          <div className="absolute inset-0" style={css('intro-halo', 1.2 * t, 0.3 * t)}>
+            {/* lens: a dark glass disc the mark sits on */}
+            <div className="absolute inset-0 rounded-full border border-white/10 bg-[radial-gradient(circle_at_50%_35%,#12306a_0%,#071530_55%,#030a18_100%)] shadow-[0_24px_70px_-18px_rgba(31,123,255,0.8),inset_0_1px_0_rgba(255,255,255,0.12)]" />
           </div>
+          <SplashMark t={t} />
         </motion.div>
       </div>
 
@@ -247,7 +304,7 @@ export default function Splash({ onDone }) {
         exit={{ opacity: 0, y: -14, transition: { duration: 0.35, ease: EASE_IN_OUT } }}
       >
         <div className="relative overflow-hidden pb-1">
-          <p className="mr-[-0.24em] flex font-display text-[1.75rem] font-semibold leading-none tracking-[0.24em] sm:text-[2.6rem]" aria-label={NAME}>
+          <p className="mr-[-0.26em] flex font-brand text-[1.7rem] font-semibold leading-none tracking-[0.26em] sm:text-[2.5rem]" aria-label={NAME}>
             {NAME.split('').map((ch, i) => {
               const rise = `intro-rise ${1.1 * Math.max(t, 0.6)}s ${EXPO} ${0.9 * t + i * 0.045}s both`;
               const glint = `chrome-glint 1.5s cubic-bezier(0.6, 0, 0.3, 1) ${1.7 * t + i * 0.07}s both`;

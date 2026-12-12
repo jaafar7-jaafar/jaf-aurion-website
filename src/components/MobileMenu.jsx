@@ -3,7 +3,8 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, EnvelopeSimple, WhatsappLogo, InstagramLogo } from '@phosphor-icons/react';
 import LocalTime from './LocalTime';
 import { navLinks, contact } from '../data/content';
-import { EASE_EXPO, EASE_IN_OUT, asset } from '../lib/motion';
+import JAMark from './JAMark';
+import { EASE_EXPO, EASE_IN_OUT } from '../lib/motion';
 
 /*
  * Mobile / tablet menu.
@@ -51,11 +52,7 @@ export default function MobileMenu({ active, origin, onNavigate, onClose }) {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_45%_at_90%_0%,rgba(31,123,255,0.42),transparent_70%)]" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_40%_at_0%_100%,rgba(95,212,255,0.14),transparent_70%)]" />
           <div className="bg-grid absolute inset-0 opacity-60 [mask-image:linear-gradient(180deg,#000_0%,transparent_65%)]" />
-          <img
-            src={asset('/brand/logo-480.webp')}
-            alt=""
-            className="absolute -bottom-[18%] -right-[34%] w-[100%] max-w-[560px] animate-spin-slower opacity-[0.08]"
-          />
+          <JAMark color="#ffffff" title="" className="absolute -bottom-[6%] -right-[14%] w-[80%] max-w-[460px] opacity-[0.06]" />
         </div>
 
         <div className="relative flex h-full flex-col overflow-y-auto overscroll-contain px-5 pb-5 pt-[86px] xs:px-6">

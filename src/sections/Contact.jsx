@@ -5,7 +5,8 @@ import SectionHeading from '../components/SectionHeading';
 import Button from '../components/Button';
 import Marquee from '../components/Marquee';
 import { contact, contactChannels, budgets, formServices } from '../data/content';
-import { EASE_EXPO, asset } from '../lib/motion';
+import JABadge from '../components/JABadge';
+import { EASE_EXPO } from '../lib/motion';
 
 function Field({ label, id, error, textarea, ...props }) {
   const Comp = textarea ? 'textarea' : 'input';
@@ -108,7 +109,7 @@ export default function Contact() {
               >
                 {w}
               </span>
-              <img src={asset('/brand/logo-480.webp')} alt="" className="mx-2 h-[9vw] w-[9vw] shrink-0 animate-spin-slower rounded-full sm:h-[5vw] sm:w-[5vw]" />
+              <JABadge title="" className="mx-3 h-[9vw] w-[9vw] sm:h-[5vw] sm:w-[5vw]" />
             </span>
           ))}
         </Marquee>

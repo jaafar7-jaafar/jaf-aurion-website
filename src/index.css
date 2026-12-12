@@ -336,6 +336,57 @@
   }
 }
 
+/* ── JA mark motion graphic ── */
+@keyframes ja-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* a short bright dash that rides the drawing front ("light pen") */
+@keyframes ja-pen {
+  0% {
+    stroke-dashoffset: 0.07;
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -0.93;
+    opacity: 0;
+  }
+}
+@keyframes ja-sheen {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(150px);
+  }
+}
+@keyframes ja-pour {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes ja-settle {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 @keyframes chrome-glint {
   from {
     background-position: 115% 0, 0 0;

@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { navLinks, brand } from '../data/content';
 import { useApp } from '../context/AppContext';
-import { EASE_EXPO, asset } from '../lib/motion';
+import { EASE_EXPO } from '../lib/motion';
 import Button from './Button';
 import TextRoll from './TextRoll';
+import JABadge from './JABadge';
 import MobileMenu from './MobileMenu';
 
 /* "Menu" pill: label rolls to "Close", the two bars fold into an X. */
@@ -118,14 +119,8 @@ export default function Navbar() {
           }`}
         >
           <a href="#home" onClick={go('home')} className="group flex items-center gap-2.5" aria-label={`${brand.name} — home`}>
-            <img
-              src={asset('/brand/logo-96.webp')}
-              alt=""
-              className="h-10 w-10 rounded-full transition-transform duration-700 ease-expo group-hover:rotate-[360deg]"
-              width="40"
-              height="40"
-            />
-            <span className="text-chrome font-display text-[15px] font-semibold tracking-[0.14em]">{brand.name}</span>
+            <JABadge title="" className="h-10 w-10 transition-transform duration-700 ease-expo group-hover:scale-110" />
+            <span className="text-chrome font-brand text-[15px] font-semibold tracking-[0.16em]">{brand.name}</span>
           </a>
 
           <ul className="hidden items-center lg:flex">

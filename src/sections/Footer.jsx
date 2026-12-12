@@ -3,7 +3,8 @@ import { ArrowUp } from '@phosphor-icons/react';
 import Magnetic from '../components/Magnetic';
 import { brand, contact, navLinks, services, socials } from '../data/content';
 import { useApp } from '../context/AppContext';
-import { EASE_EXPO, asset } from '../lib/motion';
+import JABadge from '../components/JABadge';
+import { EASE_EXPO } from '../lib/motion';
 
 export default function Footer() {
   const { scrollTo } = useApp();
@@ -21,8 +22,8 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-3">
-              <img src={asset('/brand/logo-96.webp')} alt="" className="h-12 w-12 rounded-full" />
-              <span className="text-chrome font-display text-lg font-semibold tracking-[0.16em]">{brand.name}</span>
+              <JABadge title="" className="h-12 w-12" />
+              <span className="text-chrome font-brand text-lg font-semibold tracking-[0.18em]">{brand.name}</span>
             </div>
             <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-chrome-400">
               Premium websites, web apps, SaaS, desktop software, POS systems and SEO — engineered with precision.

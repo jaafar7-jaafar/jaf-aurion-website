@@ -5,6 +5,7 @@ import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '@fontsource-variable/inter/index.css';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/cinzel/latin-600.css';
 import './index.css';
 import App from './App';
 

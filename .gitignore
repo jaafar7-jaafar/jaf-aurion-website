@@ -3,3 +3,9 @@
 .env*
 npm-debug.log*
 .DS_Store
+
+# logo generator
+/tools/logo/node_modules
+/tools/logo/*.json
+!/tools/logo/package.json
+/tools/logo/board.html

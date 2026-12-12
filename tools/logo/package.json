@@ -1,0 +1,16 @@
+{
+  "name": "jaf-aurion-logo-tools",
+  "private": true,
+  "description": "Generates the JAF-AURION JA monogram and identity kit (outlined SVG/PNG + mockups).",
+  "scripts": {
+    "build": "node monogram.js && node export.js ../../assets-source/ja-logo && node seal.js ../../assets-source/ja-logo && node board.js ../../assets-source/ja-logo && node usage.js ../../assets-source/ja-logo/usage ../../public/brand"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.2.5",
+    "fontkit": "^2.0.4",
+    "paper": "0.12.18",
+    "paperjs-offset": "1.0.8",
+    "puppeteer-core": "^23.0.0",
+    "sharp": "0.33.5"
+  }
+}

@@ -56,6 +56,7 @@ module.exports = {
         sans: ['"Inter Variable"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['"Bricolage Grotesque Variable"', '"Bricolage Grotesque"', '"Inter Variable"', 'ui-sans-serif', 'sans-serif'],
         serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        brand: ['Cinzel', 'Georgia', 'serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       screens: { xs: '400px' },
