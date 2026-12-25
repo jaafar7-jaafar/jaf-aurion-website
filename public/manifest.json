@@ -1,6 +1,6 @@
 {
   "short_name": "JAF-AURION",
-  "name": "JAF-AURION — Digital Solutions Agency",
+  "name": "JAF-AURION Digital Solutions Agency",
   "icons": [
     {
       "src": "brand/favicon-48.png",
@@ -31,6 +31,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#020814",
-  "background_color": "#020814"
+  "theme_color": "#071530",
+  "background_color": "#071530"
 }

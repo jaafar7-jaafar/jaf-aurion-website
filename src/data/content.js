@@ -1,44 +1,11 @@
 /**
- * JAF-AURION — site content.
- * Everything editable lives here: contact details, stats, services, projects, packages, FAQ.
- * Items marked  TODO  are placeholders — replace them with your real data before going live.
+ * JAF-AURION: site content. Everything editable lives here.
+ *
+ * Products, client work and figures are real: they come from the running software and from
+ * Jaafar's own portfolio (web development/portfolio/public/data/portfolio.json).
  */
-import {
-  Browsers,
-  AppWindow,
-  Desktop,
-  CashRegister,
-  DeviceMobile,
-  ChartLineUp,
-  ShoppingBagOpen,
-  PenNib,
-  Robot,
-  ShieldCheck,
-  Compass,
-  Palette,
-  Code,
-  RocketLaunch,
-  TrendUp,
-  EnvelopeSimple,
-  WhatsappLogo,
-  Clock,
-  InstagramLogo,
-  ForkKnife,
-  Storefront,
-  Heartbeat,
-  Buildings,
-  GraduationCap,
-  Truck,
-  Lightning,
-  CloudArrowUp,
-} from '@phosphor-icons/react';
+export const brand = { name: 'JAF-AURION' };
 
-export const brand = {
-  name: 'JAF-AURION',
-  tagline: 'Digital Solutions Agency',
-};
-
-// Phone is assumed to be Lebanese (+961). Change COUNTRY_CODE if that's not right.
 const COUNTRY_CODE = '961';
 const LOCAL_NUMBER = '76122418';
 
@@ -48,428 +15,151 @@ export const contact = {
   whatsapp: `https://wa.me/${COUNTRY_CODE}${LOCAL_NUMBER}`,
   instagram: 'https://instagram.com/jaf_aurion',
   instagramHandle: '@jaf_aurion',
-  location: 'Remote-first · Worldwide',
-  hours: 'We reply within 24h',
 };
 
-export const contactChannels = [
-  { icon: EnvelopeSimple, label: 'Email', value: contact.email, href: `mailto:${contact.email}` },
-  { icon: WhatsappLogo, label: 'WhatsApp / Call', value: contact.phone, href: contact.whatsapp },
-  { icon: InstagramLogo, label: 'Instagram', value: contact.instagramHandle, href: contact.instagram },
-  { icon: Clock, label: 'Response', value: contact.hours },
-];
-
-export const socials = [
-  { icon: InstagramLogo, label: 'Instagram', href: contact.instagram },
-  { icon: WhatsappLogo, label: 'WhatsApp', href: contact.whatsapp },
-  { icon: EnvelopeSimple, label: 'Email', href: `mailto:${contact.email}` },
-];
-
 export const navLinks = [
-  { id: 'studio', label: 'Studio' },
-  { id: 'services', label: 'Services' },
   { id: 'work', label: 'Work' },
+  { id: 'services', label: 'Services' },
   { id: 'process', label: 'Process' },
-  { id: 'packages', label: 'Packages' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'pricing', label: 'Pricing' },
+  { id: 'questions', label: 'Questions' },
 ];
 
-// TODO: replace with your real numbers
-export const stats = [
-  { value: 150, suffix: '+', label: 'Projects launched' },
-  { value: 98, suffix: '%', label: 'Clients who come back' },
-  { value: 12, suffix: '', label: 'Countries served' },
-  { value: 24, suffix: '/7', label: 'Care & monitoring' },
+export const facts = [
+  { value: '20+', label: 'production projects delivered in a single year' },
+  { value: '3,000+', label: 'automated tests behind our own products' },
+  { value: '2', label: 'products of our own, licensed to other businesses' },
+  { value: '24h', label: 'or less until a person replies to you' },
 ];
 
-export const industries = [
-  { icon: ForkKnife, label: 'Restaurants' },
-  { icon: Storefront, label: 'Retail' },
-  { icon: Heartbeat, label: 'Healthcare' },
-  { icon: Buildings, label: 'Real estate' },
-  { icon: ShoppingBagOpen, label: 'E-commerce' },
-  { icon: RocketLaunch, label: 'Startups' },
-  { icon: GraduationCap, label: 'Education' },
-  { icon: Truck, label: 'Logistics' },
+export const pos = {
+  title: 'AURION POS',
+  lede: 'A shop till for Windows that never waits for the internet. It scans, sells, counts the stock and closes the day in dollars and Lebanese pounds, all in Arabic.',
+  facts: [
+    { value: '3', label: 'retail businesses hold a licence' },
+    { value: '2,239', label: 'automated tests, plus a simulated year of sales' },
+    { value: '0', label: 'internet connections needed to sell' },
+  ],
+};
+
+export const kinora = {
+  title: 'Kinora',
+  lede: 'A physiotherapy clinic on one platform. Clients book a free slot from their phone. The therapist marks pain on a real anatomy map, writes the note, and shows each client how far they have come.',
+  facts: [
+    { value: '123', label: 'muscles and joints to tap, front and back' },
+    { value: '4 taps', label: 'or fewer for a client to book' },
+    { value: '5', label: 'calendar views with drag and drop' },
+  ],
+  credit: { text: 'Anatomy adapted from BodyParts3D, © The Database Center for Life Science, CC BY 4.0', url: 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html' },
+};
+
+export const clients = [
+  {
+    id: 'smartconnect',
+    title: 'Smart Connect',
+    kind: 'Online store',
+    text: 'An electrical retailer that sold only over the counter now has a full storefront: catalogue, orders, coupons, reviews and checkout on WhatsApp.',
+    url: 'https://smartconnectandelectrical.com',
+    desk: { src: '/work/site-smartconnect.webp', w: 1600, h: 1067 },
+    phones: [{ src: '/work/site-smartconnect-phone.webp', w: 600, h: 1298 }],
+  },
+  {
+    id: 'coachylb',
+    title: 'CoachyLB',
+    kind: 'Fitness and diet platform',
+    text: 'Coaches build workout and meal plans, clients follow them and track progress, and subscriptions are paid through Whish.',
+    url: 'https://coachylb.com',
+    desk: { src: '/work/site-coachylb.webp', w: 1600, h: 1000 },
+    phones: [{ src: '/work/site-coachylb-phone.webp', w: 600, h: 1298 }],
+  },
+  {
+    id: 'sheghelak',
+    title: 'Sheghelak',
+    kind: 'Learning platform',
+    text: 'People learn to code by playing, in English and Lebanese Arabic, then find digital products, roadmaps and career tools in the same place.',
+    phones: [
+      { src: '/work/site-sheghelak-map.webp', w: 600, h: 1298 },
+      { src: '/work/site-sheghelak-hub.webp', w: 600, h: 1298 },
+      { src: '/work/site-sheghelak-code.webp', w: 600, h: 1298 },
+    ],
+  },
 ];
 
-export const ribbonServices = ['Websites', 'Web Apps', 'SaaS', 'SEO', 'POS Systems', 'Desktop Apps', 'E-commerce', 'Mobile Apps', 'UI/UX', 'AI Automation'];
+export const alsoBuilt = [
+  { title: 'Multi-branch inventory and POS', text: 'Purchasing, warehouse transfers, debts, shifts and payroll for an electronics and solar retailer.' },
+  { title: 'Restaurant POS', text: 'Live orders between waiters, the kitchen and the cashier, with split bills and daily reports.' },
+];
 
-export const techStack = ['React', 'Next.js', 'Node.js', 'TypeScript', 'Laravel', 'Electron', '.NET', 'Flutter', 'PostgreSQL', 'MongoDB', 'AWS', 'Docker', 'Stripe', 'Figma'];
-
-/**
- * color — accent used by the service's illustration
- * chips — small floating labels in the illustration
- */
+/** seal: the shape of the service's rosette. Each ring is { r, m, w: { waves: height }, dir } (see lib/rosette.js) */
 export const services = [
-  {
-    icon: Browsers,
-    title: 'Websites',
-    color: '#5fd4ff',
-    desc: 'Cinematic company sites, landing pages and portfolios that load in a blink and turn visitors into customers.',
-    tags: ['Corporate', 'Landing pages', 'Portfolios', 'CMS'],
-    chips: ['Lighthouse 100', 'Loads in 0.8s', '+64% leads'],
-  },
-  {
-    icon: AppWindow,
-    title: 'Web Apps & SaaS',
-    color: '#8b9dff',
-    desc: 'Portals, dashboards and subscription products with billing, roles and analytics — from MVP to market leader.',
-    tags: ['SaaS', 'Dashboards', 'Billing', 'APIs'],
-    chips: ['12,480 users', 'Stripe billing', 'Uptime 99.99%'],
-  },
-  {
-    icon: CashRegister,
-    title: 'POS Systems',
-    color: '#ff9f43',
-    desc: 'Fast point-of-sale for shops and restaurants: inventory, branches, staff, receipts and live reports — online or offline.',
-    tags: ['Retail', 'Restaurants', 'Inventory', 'Multi-branch'],
-    chips: ['Checkout 3.2s', 'Works offline', '4 branches live'],
-  },
-  {
-    icon: ChartLineUp,
-    title: 'SEO & Growth',
-    color: '#3ee08f',
-    desc: 'Technical SEO, content and local search that move you to page one — and keep you there month after month.',
-    tags: ['Technical SEO', 'Local SEO', 'Content', 'Analytics'],
-    chips: ['Rank #1', '+310% traffic', 'Core Web Vitals ✓'],
-  },
-  {
-    icon: Desktop,
-    title: 'Desktop Apps',
-    color: '#6fb2ff',
-    desc: 'Native-feeling Windows and macOS software for clinics, warehouses and offices — secure, fast, offline-first.',
-    tags: ['Windows', 'macOS', 'Offline-first'],
-    chips: ['Auto-updates', 'Encrypted sync', '−60% admin time'],
-  },
-  {
-    icon: ShoppingBagOpen,
-    title: 'E-commerce',
-    color: '#ff7ab6',
-    desc: 'Stores that feel like luxury boutiques, with one-tap checkout, payments and inventory that syncs everywhere.',
-    tags: ['Stores', 'Payments', 'Checkout'],
-    chips: ['+214% revenue', 'Apple Pay', 'Cart saved'],
-  },
-  {
-    icon: DeviceMobile,
-    title: 'Mobile Apps',
-    color: '#2ee6d6',
-    desc: 'iOS and Android apps with silky interactions, push notifications and one shared codebase.',
-    tags: ['iOS', 'Android', 'Cross-platform'],
-    chips: ['4.9 ★ rating', 'Push ready', 'iOS + Android'],
-  },
-  {
-    icon: PenNib,
-    title: 'UI/UX & Branding',
-    color: '#c79bff',
-    desc: 'Identities, design systems and product UX with the kind of finish people remember.',
-    tags: ['Design systems', 'Identity', 'Prototypes'],
-    chips: ['Design system', 'Motion specs', 'Brand kit'],
-  },
-  {
-    icon: Robot,
-    title: 'AI & Automation',
-    color: '#4ff0c0',
-    desc: 'Chatbots, smart workflows and AI features that quietly save your team hours every single day.',
-    tags: ['Chatbots', 'Workflows', 'Integrations'],
-    chips: ['24/7 assistant', '−12h / week', 'GPT-ready'],
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Cloud, Hosting & Care',
-    color: '#38bdf8',
-    desc: 'Secure hosting, backups, monitoring and maintenance — so your product never sleeps and never breaks.',
-    tags: ['Hosting', 'Security', 'Backups', 'Maintenance'],
-    chips: ['Daily backups', 'SSL + WAF', 'Monitored 24/7'],
-  },
-];
-
-/**
- * TODO: replace with your real case studies.
- * visual: store | pos | dashboard | desktop | realty | delivery  (rendered as detailed, animated UI mockups)
- * bg: artwork background gradient for the card
- */
-export const projects = [
-  {
-    title: 'Nexora',
-    subtitle: 'Luxury watch boutique',
-    category: 'E-commerce',
-    year: '2026',
-    desc: 'A headless storefront with cinematic product storytelling, one-tap checkout and real-time stock across 3 showrooms.',
-    result: '+214%',
-    resultLabel: 'online revenue',
-    stack: ['Next.js', 'Stripe', 'Headless CMS'],
-    visual: 'store',
-    accent: '#d9b77e',
-    bg: 'linear-gradient(135deg, #2a2116 0%, #120e09 55%, #070605 100%)',
-  },
-  {
-    title: 'Qasr POS',
-    subtitle: 'Restaurant chain point-of-sale',
-    category: 'POS System',
-    year: '2025',
-    desc: 'Touch-first POS with kitchen display, table maps, offline mode and live analytics for every branch.',
-    result: '3.2s',
-    resultLabel: 'average checkout',
-    stack: ['Electron', 'React', 'SQLite', 'Cloud Sync'],
-    visual: 'pos',
-    accent: '#ff9f43',
-    bg: 'linear-gradient(135deg, #3a1d0b 0%, #1a0d06 55%, #0a0604 100%)',
-  },
-  {
-    title: 'Pulse Metrics',
-    subtitle: 'Retail analytics SaaS',
-    category: 'SaaS Platform',
-    year: '2025',
-    desc: 'Multi-tenant analytics with subscription billing, team roles and AI-generated weekly insights.',
-    result: '4.8k',
-    resultLabel: 'businesses onboard',
-    stack: ['React', 'Node.js', 'PostgreSQL', 'AWS'],
-    visual: 'dashboard',
-    accent: '#9b7bff',
-    bg: 'linear-gradient(135deg, #24164a 0%, #110b26 55%, #07061a 100%)',
-  },
-  {
-    title: 'Atlas Clinic',
-    subtitle: 'Clinic management suite',
-    category: 'Desktop App',
-    year: '2025',
-    desc: 'Appointments, patient files, billing and pharmacy stock in one fast desktop app that works even offline.',
-    result: '−60%',
-    resultLabel: 'admin time',
-    stack: ['.NET', 'SQL Server', 'Cloud Backup'],
-    visual: 'desktop',
-    accent: '#2ee6c4',
-    bg: 'linear-gradient(135deg, #0b3330 0%, #071a1a 55%, #040d0e 100%)',
-  },
-  {
-    title: 'Lumen Realty',
-    subtitle: 'Real-estate website & SEO',
-    category: 'Website + SEO',
-    year: '2024',
-    desc: 'A property platform rebuilt for speed and search — structured data, local SEO and a perfect Lighthouse score.',
-    result: '+310%',
-    resultLabel: 'organic traffic',
-    stack: ['Next.js', 'Schema.org', 'Core Web Vitals'],
-    visual: 'realty',
-    accent: '#d9773f',
-    bg: 'linear-gradient(135deg, #f3e7d6 0%, #e8d6bf 60%, #d9c2a5 100%)',
-  },
-  {
-    title: 'Orbit Go',
-    subtitle: 'Delivery & logistics apps',
-    category: 'Mobile App',
-    year: '2026',
-    desc: 'Customer app, driver app and dispatch dashboard with live tracking and smart routing.',
-    result: '120k',
-    resultLabel: 'orders / month',
-    stack: ['Flutter', 'Node.js', 'Maps API'],
-    visual: 'delivery',
-    accent: '#b6f03c',
-    bg: 'linear-gradient(135deg, #1d3311 0%, #0d1a08 55%, #060c04 100%)',
-  },
+  { title: 'Websites', text: 'Company sites, landing pages and portfolios that load fast and turn visitors into customers.', tags: 'Corporate, landing pages, portfolios, CMS', seal: [{ r: 0.72, m: 18, w: { 6: 0.2, 12: 0.06 } }, { r: 0.36, m: 14, w: { 6: 0.14 } }] },
+  { title: 'Web apps and SaaS', text: 'Portals, dashboards and subscription products with billing, roles and reports.', tags: 'SaaS, dashboards, billing, APIs', seal: [{ r: 0.7, m: 20, w: { 4: 0.06, 20: 0.2 } }, { r: 0.36, m: 14, w: { 4: 0.18 } }] },
+  { title: 'POS systems', text: 'Fast tills for shops and restaurants: stock, staff, receipts and daily close, online or offline.', tags: 'Retail, restaurants, stock, receipts', seal: [{ r: 0.8, m: 12, w: { 30: 0.1, 6: 0.09 } }, { r: 0.46, m: 20, w: { 3: 0.24 } }] },
+  { title: 'Online stores', text: 'Stores with a clear catalogue, coupons, payments or WhatsApp checkout, and stock that stays right.', tags: 'Catalogue, payments, orders', seal: [{ r: 0.66, m: 22, w: { 8: 0.22, 16: 0.1 } }, { r: 0.34, m: 10, w: { 8: 0.08, 16: 0.08 } }] },
+  { title: 'Mobile apps', text: 'iPhone and Android apps from one codebase, with push notifications and offline support.', tags: 'iOS, Android, cross-platform', seal: [{ r: 0.7, m: 16, w: { 5: 0.12, 10: -0.16 } }, { r: 0.4, m: 16, w: { 10: 0.16 } }] },
+  { title: 'Desktop software', text: 'Windows and macOS software for clinics, warehouses and offices that keeps working without internet.', tags: 'Windows, macOS, offline-first', seal: [{ r: 0.68, m: 24, w: { 4: 0.24, 12: -0.07 } }, { r: 0.34, m: 12, w: { 8: 0.13 } }] },
+  { title: 'SEO and growth', text: 'Technical fixes, content and local search, so people who need you can find you.', tags: 'Technical SEO, local SEO, content', seal: [{ r: 0.74, m: 14, w: { 2: 0.08, 16: 0.15 } }, { r: 0.44, m: 18, w: { 2: 0.16, 16: 0.08 } }] },
+  { title: 'Design and branding', text: 'Identities, design systems and product design with a finish people remember.', tags: 'Identity, design systems, prototypes', seal: [{ r: 0.6, m: 26, w: { 7: 0.27, 3: 0.12 } }, { r: 0.3, m: 10, w: { 7: 0.05, 3: 0.08 } }] },
+  { title: 'AI and automation', text: 'Chatbots and workflows that take repeated work off your team.', tags: 'Chatbots, workflows, integrations', seal: [{ r: 0.7, m: 20, w: { 9: 0.12, 27: 0.15 } }, { r: 0.38, m: 16, w: { 9: 0.17 } }] },
+  { title: 'Hosting and care', text: 'Secure hosting, backups, monitoring and updates after launch.', tags: 'Hosting, security, backups', seal: [{ r: 0.82, m: 12, w: { 40: 0.05, 20: 0.11 } }, { r: 0.5, m: 24, w: { 12: 0.2, 4: 0.05 } }] },
 ];
 
 export const processSteps = [
-  {
-    icon: Compass,
-    title: 'Discover',
-    time: 'Week 1',
-    desc: 'We sit with you, learn your business and your customers, then map scope, architecture and what success looks like.',
-    deliverables: ['Workshop', 'Roadmap', 'Architecture'],
-  },
-  {
-    icon: Palette,
-    title: 'Design',
-    time: 'Weeks 2–3',
-    desc: 'Ideas become high-fidelity, motion-rich screens you can click through — refined together until they feel right.',
-    deliverables: ['UX flows', 'UI & motion', 'Prototype'],
-  },
-  {
-    icon: Code,
-    title: 'Build',
-    time: 'Weeks 3–8',
-    desc: 'Clean, tested code in weekly sprints, with a live preview link so you watch your product come alive.',
-    deliverables: ['Sprints', 'QA', 'Staging'],
-  },
-  {
-    icon: RocketLaunch,
-    title: 'Launch',
-    time: 'Launch week',
-    desc: 'Speed tuning, SEO, security hardening, training — then a calm, zero-downtime go-live.',
-    deliverables: ['Deploy', 'SEO setup', 'Training'],
-  },
-  {
-    icon: TrendUp,
-    title: 'Grow',
-    time: 'Ongoing',
-    desc: 'We stay on your team: monitoring, improvements, new features and growth experiments every month.',
-    deliverables: ['Monitoring', 'Care plan', 'Growth'],
-  },
+  { title: 'Discover', time: 'Week 1', text: 'We learn your business and your customers, then agree on scope, structure and what success looks like.' },
+  { title: 'Design', time: 'Weeks 2–3', text: 'You click through real screens and we refine them together until they feel right.' },
+  { title: 'Build', time: 'Weeks 3–8', text: 'Tested code every week, with a live preview link so you can watch it grow.' },
+  { title: 'Launch', time: 'Launch week', text: 'Speed, search setup, security and training, then a calm go-live.' },
+  { title: 'Grow', time: 'Ongoing', text: 'Monitoring, improvements and new features for as long as you need us.' },
 ];
 
-/**
- * Pricing — projects start from $250.
- * `price: null` renders "Custom": quoted after a free discovery call.
- */
-export const startingPrice = '250';
-
+/** `price: null` prints a blank note: quoted after a free call. */
 export const packageGroups = [
   {
     id: 'web',
     label: 'Websites',
-    icon: Browsers,
     tiers: [
-      {
-        name: 'Landing Page',
-        featured: true,
-        badge: 'Best way to start',
-        tagline: 'A stunning one-page website that presents your business and turns visitors into customers.',
-        price: '250',
-        unit: 'one-time',
-        features: ['Premium one-page design', 'Mobile-first & lightning fast', 'Scroll animations & micro-interactions', 'Contact form + WhatsApp button', 'Basic on-page SEO', 'Free support after launch'],
-      },
-      {
-        name: 'Business Website',
-        tagline: 'A complete multi-page website for companies ready to grow online.',
-        price: null,
-        unit: 'custom quote',
-        features: ['Multiple custom-designed pages', 'CMS — edit your content yourself', 'Advanced motion & 3D accents', 'Blog, galleries & lead forms', 'Technical SEO + Analytics', 'Multilingual (EN / AR / FR)'],
-      },
-      {
-        name: 'E-commerce Store',
-        tagline: 'An online store with payments, stock and a checkout that sells.',
-        price: null,
-        unit: 'custom quote',
-        features: ['Product catalogue & categories', 'Online payments & checkout', 'Inventory & order management', 'Discounts & coupons', 'Customer accounts', 'SEO-ready product pages'],
-      },
+      { name: 'Landing page', price: '250', text: 'One page that presents your business and turns visitors into customers.', features: ['Custom one-page design', 'Fast on every phone', 'Scroll animation', 'Contact form and WhatsApp button', 'Basic on-page SEO', 'Free support after launch'] },
+      { name: 'Business website', price: null, text: 'A complete website for a company that is ready to grow online.', features: ['Several custom pages', 'Edit your own content', 'Blog, galleries and lead forms', 'Technical SEO and analytics', 'English, Arabic and French'] },
+      { name: 'Online store', price: null, text: 'Payments, stock and a checkout that sells.', features: ['Products and categories', 'Online payments and checkout', 'Stock and order management', 'Discounts and coupons', 'Customer accounts'] },
     ],
   },
   {
     id: 'pos',
-    label: 'POS Systems',
-    icon: CashRegister,
+    label: 'POS systems',
     tiers: [
-      {
-        name: 'Basic POS',
-        tagline: 'Fast, reliable point-of-sale for shops, cafés and small stores.',
-        price: '250',
-        unit: 'one-time',
-        features: ['Touch-friendly sales screen', 'Products, categories & barcodes', 'Receipt printing & cash drawer', 'Daily sales reports', 'Works offline', 'Installation & training'],
-      },
-      {
-        name: 'Restaurant POS',
-        featured: true,
-        badge: 'Built for restaurants',
-        tagline: 'Everything a restaurant needs: tables, kitchen orders and fast checkout.',
-        price: '350',
-        unit: 'one-time',
-        features: ['Table map · dine-in, takeaway & delivery', 'Kitchen order printing', 'Menu with modifiers & combos', 'Split bills & discounts', 'Staff accounts & shift reports', 'Works offline · installation & training'],
-      },
-      {
-        name: 'Custom POS & Desktop',
-        tagline: 'Multi-branch control, inventory, or fully bespoke desktop software.',
-        price: null,
-        unit: 'custom quote',
-        features: ['Multi-branch & cloud sync', 'Inventory, suppliers & purchasing', 'Owner dashboard (web & mobile)', 'Hardware integrations', 'Custom reports & exports', 'Long-term maintenance'],
-      },
+      { name: 'Basic POS', price: '250', text: 'A reliable till for shops, cafés and small stores.', features: ['Touch sales screen', 'Products, categories and barcodes', 'Receipt printing and cash drawer', 'Daily sales reports', 'Works offline', 'Installation and training'] },
+      { name: 'Restaurant POS', price: '350', text: 'Tables, kitchen orders and fast checkout.', features: ['Table map, takeaway and delivery', 'Kitchen order printing', 'Menu with modifiers and combos', 'Split bills and discounts', 'Staff accounts and shift reports', 'Works offline, installed with training'] },
+      { name: 'Custom POS', price: null, text: 'Several branches, deeper inventory, or desktop software made for you.', features: ['Branches and cloud sync', 'Stock, suppliers and purchasing', 'Owner dashboard on web and phone', 'Hardware integrations', 'Custom reports and exports'] },
     ],
   },
   {
     id: 'apps',
-    label: 'Web Apps & SaaS',
-    icon: CloudArrowUp,
+    label: 'Apps and SaaS',
     tiers: [
-      {
-        name: 'Web App',
-        tagline: 'Custom portals, dashboards and internal tools built around your business.',
-        price: null,
-        unit: 'custom quote',
-        features: ['Discovery & UX flows', 'Admin panel & dashboards', 'Login, roles & permissions', 'APIs & integrations', 'Cloud deployment', 'Support after launch'],
-      },
-      {
-        name: 'SaaS Platform',
-        featured: true,
-        badge: 'Scale-ready',
-        tagline: 'A subscription product built to onboard and bill thousands of customers.',
-        price: null,
-        unit: 'custom quote',
-        features: ['Multi-tenant architecture', 'Subscriptions & billing', 'Analytics & reports', 'Automated tests & CI/CD', 'Emails & notifications', 'Monitoring & scaling'],
-      },
-      {
-        name: 'Mobile App',
-        tagline: 'iOS and Android apps with one shared codebase and silky interactions.',
-        price: null,
-        unit: 'custom quote',
-        features: ['iOS + Android', 'Push notifications', 'Payments & maps', 'Offline support', 'App Store & Play publishing', 'Usage analytics'],
-      },
+      { name: 'Web app', price: null, text: 'Portals, dashboards and internal tools built around how you work.', features: ['Discovery and user flows', 'Admin panel and dashboards', 'Login, roles and permissions', 'APIs and integrations', 'Support after launch'] },
+      { name: 'SaaS platform', price: null, text: 'A subscription product, ready to sign up and bill customers.', features: ['Separate space for each customer', 'Subscriptions and billing', 'Analytics and reports', 'Automated tests', 'Monitoring'] },
+      { name: 'Mobile app', price: null, text: 'iPhone and Android from one codebase.', features: ['iOS and Android', 'Push notifications', 'Payments and maps', 'Offline support', 'Store publishing'] },
     ],
   },
   {
     id: 'seo',
-    label: 'SEO & Growth',
-    icon: ChartLineUp,
+    label: 'SEO and care',
     tiers: [
-      {
-        name: 'SEO Audit',
-        tagline: 'A deep technical and content audit with a clear action plan.',
-        price: null,
-        unit: 'custom quote',
-        features: ['Full technical SEO audit', 'Core Web Vitals analysis', 'Keyword & competitor research', 'Prioritised action roadmap', 'Strategy call'],
-      },
-      {
-        name: 'Monthly SEO',
-        featured: true,
-        badge: 'Compounding growth',
-        tagline: 'Steady monthly work that pushes you to page one — and keeps you there.',
-        price: null,
-        unit: 'custom quote',
-        features: ['Technical fixes & speed tuning', 'SEO articles every month', 'On-page & local SEO (Google Business)', 'Link building', 'Monthly ranking & traffic report', 'Dedicated SEO specialist'],
-      },
-      {
-        name: 'Speed & Care',
-        tagline: 'Hosting, security, backups and speed tuning so your site never sleeps.',
-        price: null,
-        unit: 'custom quote',
-        features: ['Fast, secure hosting', 'SSL, firewall & updates', 'Daily backups', 'Uptime monitoring', 'Speed optimisation', 'Small changes every month'],
-      },
+      { name: 'SEO audit', price: null, text: 'A full technical and content check with a clear plan.', features: ['Technical SEO audit', 'Page speed analysis', 'Keyword and competitor research', 'Action plan by priority', 'Strategy call'] },
+      { name: 'Monthly SEO', price: null, text: 'Steady monthly work on how people find you.', features: ['Technical fixes and speed', 'New articles every month', 'On-page and Google Business work', 'Link building', 'Monthly ranking and traffic report'] },
+      { name: 'Speed and care', price: null, text: 'We keep your site fast, safe and online.', features: ['Fast, secure hosting', 'SSL, firewall and updates', 'Daily backups', 'Uptime monitoring', 'Small changes every month'] },
     ],
   },
 ];
 
 export const faqs = [
-  {
-    q: 'How much does a project cost?',
-    a: 'Projects start from $250 — for example a landing page or a basic POS — and a restaurant POS starts from $350. Web apps, SaaS platforms and bigger systems get a clear, fixed quote after a free discovery call, so you know the full price before we start.',
-  },
-  {
-    q: 'How long does a project take?',
-    a: 'A landing page or a POS setup usually takes days, not months. Bigger websites, web apps and SaaS platforms take a few weeks depending on scope — you get a clear timeline after our first call, and a live preview link while we build.',
-  },
-  {
-    q: 'Do I own the code and the design?',
-    a: 'Yes — 100%. When the project is done you own the source code, designs and content. We can host and maintain it for you, or hand everything to your team.',
-  },
-  {
-    q: 'Which technologies do you use?',
-    a: 'The right tool for the job: React, Next.js, Node.js, Laravel and .NET for web and back-end, Electron and .NET for desktop and POS, Flutter for mobile, and modern cloud hosting.',
-  },
-  {
-    q: 'What happens after launch?',
-    a: 'Every project includes support after launch, plus training for POS systems. After that we can keep your product fast, secure and up to date with hosting, backups, monitoring and new features.',
-  },
-  {
-    q: 'Can you improve my existing website or system?',
-    a: 'Absolutely. We audit what you have, keep what works and rebuild what holds you back — usually with big gains in speed, SEO and conversions, without starting from zero.',
-  },
+  { q: 'How much does a project cost?', a: 'Projects start at $250, for example a landing page or a basic POS. A restaurant POS starts at $350. Web apps, SaaS and larger systems get a fixed quote after a free call, so you know the full price before we start.' },
+  { q: 'How long does it take?', a: 'A landing page or a POS setup usually takes days. Larger websites, web apps and SaaS platforms take a few weeks, depending on scope. You get a clear timeline after our first call and a live preview link while we build.' },
+  { q: 'Do I own the code and the design?', a: 'Yes, all of it. When the project is done you own the source code, designs and content. We can host and maintain it for you, or hand everything to your team.' },
+  { q: 'Which technologies do you use?', a: 'React, Next.js, Node.js, Laravel and .NET for web and back-end, .NET and Electron for desktop and POS, and Flutter for mobile.' },
+  { q: 'What happens after launch?', a: 'Every project includes support after launch, and POS systems include training. After that we can look after hosting, backups, monitoring and new features.' },
+  { q: 'Can you improve what I already have?', a: 'Yes. We check what you have, keep what works and rebuild what holds you back. You rarely need to start from zero.' },
 ];
 
-export const budgets = ['$250 – $500', '$500 – $1k', '$1k – $3k', '$3k+', 'Not sure yet'];
-
-export const formServices = ['Website', 'Web App', 'SaaS', 'SEO', 'Desktop App', 'POS System', 'Mobile App', 'E-commerce', 'UI/UX', 'Other'];
-
-export const heroChips = [
-  { icon: Lightning, label: 'Built for speed' },
-  { icon: ShieldCheck, label: 'Secure by default' },
-  { icon: TrendUp, label: 'Projects from $250' },
-];
+export const formServices = ['Website', 'Web app or SaaS', 'POS system', 'Online store', 'Mobile app', 'Desktop software', 'SEO', 'Design', 'Something else'];
+export const budgets = ['$250–500', '$500–1k', '$1k–3k', '$3k+', 'Not sure yet'];

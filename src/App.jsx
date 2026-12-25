@@ -1,87 +1,40 @@
-import { Suspense, lazy, startTransition, useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
-import { AppProvider, useApp } from './context/AppContext';
-import Splash from './components/Splash';
-import Navbar from './components/Navbar';
-import Cursor from './components/Cursor';
-import ScrollProgress from './components/ScrollProgress';
+import { useCallback, useState } from 'react';
+import Header from './components/Header';
 import Hero from './sections/Hero';
+import Pledge from './sections/Pledge';
+import Work from './sections/Work';
+import Services from './sections/Services';
+import Process from './sections/Process';
+import Pricing from './sections/Pricing';
+import Questions from './sections/Questions';
+import Contact from './sections/Contact';
+import Footer from './sections/Footer';
+import { goTo, useSmoothScroll } from './lib/scroll';
 
-// Below-the-fold content ships as a separate chunk (smaller first download & parse).
-const loadBelow = () => import('./sections/BelowFold');
-const loadFooter = () => import('./sections/Footer');
-const BelowFold = lazy(loadBelow);
-const Footer = lazy(loadFooter);
-
-function Site() {
-  const { ready, setReady, setPageBuilt } = useApp();
-  const finish = useCallback(() => setReady(true), [setReady]);
-  const [stage, setStage] = useState(0);
-
-  // Let the intro's opening beats play first, then build the rest of the page in three
-  // spaced, interruptible steps (React transitions are time-sliced) — all done well
-  // before the doors open.
-  useEffect(() => {
-    let quick = false;
-    try {
-      quick = sessionStorage.getItem('jaf-intro') === '1';
-    } catch {
-      /* private mode */
-    }
-    loadBelow();
-    loadFooter();
-    const schedule = quick ? [120, 320, 520] : [450, 950, 1450];
-    const timers = schedule.map((ms, i) => setTimeout(() => startTransition(() => setStage(i + 1)), ms));
-    return () => timers.forEach(clearTimeout);
+export default function App() {
+  useSmoothScroll();
+  // A note chosen in Pricing travels into the brief in Contact.
+  const [note, setNote] = useState(null);
+  const pick = useCallback((n) => {
+    setNote(n);
+    goTo('contact');
   }, []);
-
-  useEffect(() => {
-    if (stage === 3) setPageBuilt(true);
-  }, [stage, setPageBuilt]);
-
-  // Pause decorative CSS loops (spinning rings, marquees, map routes…) in sections that are
-  // off-screen, so phones only spend effort on what is actually visible.
-  useEffect(() => {
-    if (stage < 3) return undefined;
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) e.target.removeAttribute('data-offscreen');
-          else e.target.setAttribute('data-offscreen', '');
-        }),
-      { rootMargin: '150px 0px' },
-    );
-    const id = requestAnimationFrame(() => document.querySelectorAll('main > section, main > div > section, footer').forEach((el) => io.observe(el)));
-    return () => {
-      cancelAnimationFrame(id);
-      io.disconnect();
-    };
-  }, [stage]);
 
   return (
     <>
-      <AnimatePresence>{!ready && <Splash key="splash" onDone={finish} />}</AnimatePresence>
-
-      <ScrollProgress />
-      <Navbar />
-      <Cursor />
-      <div className="grain" aria-hidden />
-
-      <main className="relative [overflow-x:clip]">
+      <a className="skip" href="#work">Skip to content</a>
+      <Header />
+      <main>
         <Hero />
-        <Suspense fallback={null}>{stage > 0 && <BelowFold stage={stage} />}</Suspense>
+        <Pledge />
+        <Work />
+        <Services />
+        <Process />
+        <Pricing pick={pick} />
+        <Questions />
+        <Contact note={note} />
       </main>
-      <Suspense fallback={null}>{stage > 2 && <Footer />}</Suspense>
+      <Footer />
     </>
-  );
-}
-
-export default function App() {
-  return (
-    <MotionConfig reducedMotion="user">
-      <AppProvider>
-        <Site />
-      </AppProvider>
-    </MotionConfig>
   );
 }

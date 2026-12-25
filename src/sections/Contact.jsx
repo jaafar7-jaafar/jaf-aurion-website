@@ -1,244 +1,121 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { PaperPlaneTilt, CheckCircle, ArrowClockwise, StarFour } from '@phosphor-icons/react';
-import SectionHeading from '../components/SectionHeading';
-import Button from '../components/Button';
-import Marquee from '../components/Marquee';
-import { contact, contactChannels, budgets, formServices } from '../data/content';
-import JABadge from '../components/JABadge';
-import { EASE_EXPO } from '../lib/motion';
+import { useEffect, useRef, useState } from 'react';
+import Seal from '../components/Seal';
+import GuillocheArt from '../components/GuillocheArt';
+import { budgets, contact, formServices } from '../data/content';
+import { rosette } from '../lib/note';
+import { still } from '../lib/scroll';
 
-function Field({ label, id, error, textarea, ...props }) {
-  const Comp = textarea ? 'textarea' : 'input';
-  return (
-    <div className="relative">
-      <Comp
-        id={id}
-        name={id}
-        placeholder=" "
-        aria-invalid={Boolean(error)}
-        className={`peer w-full resize-none rounded-2xl border bg-white/[0.04] px-4 pb-3 pt-6 text-[16px] text-white outline-none transition-[border-color,background-color,box-shadow] duration-300 placeholder:text-transparent focus:bg-white/[0.06] focus:shadow-[0_0_0_4px_rgba(95,212,255,0.12)] ${
-          error ? 'border-rose-400/60' : 'border-white/10 focus:border-glow/60'
-        }`}
-        {...props}
-      />
-      <label
-        htmlFor={id}
-        className="pointer-events-none absolute left-4 top-2 text-[11px] font-medium text-glow-300 transition-all duration-300 peer-placeholder-shown:top-[1.15rem] peer-placeholder-shown:text-[15px] peer-placeholder-shown:text-chrome-400 peer-focus:top-2 peer-focus:text-[11px] peer-focus:text-glow-300"
-      >
-        {label}
-      </label>
-      {error && <p className="mt-1.5 pl-1 text-[12px] text-rose-300">{error}</p>}
-    </div>
-  );
-}
+const GROUP = { web: 'Website', pos: 'POS system', apps: 'Web app or SaaS', seo: 'SEO' };
+const BY_NAME = { 'Online store': 'Online store', 'Mobile app': 'Mobile app' };
+const EMPTY = { name: '', needs: [], budget: '', message: '' };
 
-function Chip({ on, children, onClick }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={on}
-      className={`h-10 rounded-full border px-4 text-[13px] transition-all duration-300 active:scale-95 ${
-        on ? 'border-white bg-white font-medium text-ink' : 'border-white/12 border-white/10 text-chrome-200 hover:border-white/30 hover:text-white'
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
+const back = (ctx, w, h) => {
+  const R = Math.max(w, h) * 0.62;
+  rosette(ctx, [{ r: 0.86, m: 22, w: { 24: 0.12 } }, { r: 0.6, m: 24, w: { 12: 0.16 } }, { r: 0.34, m: 20, w: { 12: 0.12 } }], w * 0.12, h * 0.86, R, '#9dbdff', 0.42, 0.9);
+};
 
-const EMPTY = { name: '', email: '', company: '', message: '' };
-
-export default function Contact() {
+export default function Contact({ note }) {
   const [form, setForm] = useState(EMPTY);
-  const [picked, setPicked] = useState([]);
-  const [budget, setBudget] = useState('');
   const [errors, setErrors] = useState({});
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState('');
+  const letter = useRef(null);
 
-  const update = (e) => {
-    const { name, value } = e.target;
-    setForm((f) => ({ ...f, [name]: value }));
-    // clear a field's error as soon as the visitor starts fixing it
-    setErrors((er) => (er[name] ? { ...er, [name]: undefined } : er));
+  useEffect(() => {
+    if (!note) return;
+    const need = BY_NAME[note.name] || GROUP[note.group];
+    setSent('');
+    setForm((f) => ({
+      ...f,
+      needs: f.needs.includes(need) ? f.needs : [...f.needs, need],
+      message: f.message.trim() && !f.message.startsWith('I’m interested in') ? f.message : `I’m interested in: ${note.name}${note.price ? ` (from $${note.price})` : ''}.\n`,
+    }));
+  }, [note]);
+
+  const set = (key, value) => {
+    setForm((f) => ({ ...f, [key]: value }));
+    setErrors((e) => (e[key] ? { ...e, [key]: undefined } : e));
   };
-  const toggle = (s) => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
+  const done = [form.name.trim(), form.needs.length, form.budget, form.message.trim().length >= 10].map(Boolean);
 
-  const submit = (e) => {
+  // There is no backend: the brief opens in the visitor's own WhatsApp or email app, ready to send.
+  const send = (how) => (e) => {
     e.preventDefault();
     const errs = {};
-    if (!form.name.trim()) errs.name = 'Please tell us your name.';
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) errs.email = 'Please enter a valid email.';
-    if (form.message.trim().length < 10) errs.message = 'A few more words about your project, please.';
+    if (!form.name.trim()) errs.name = 'Add your name so we know who is writing.';
+    if (form.message.trim().length < 10) errs.message = 'Tell us a little about the project, one sentence is enough.';
     setErrors(errs);
-    if (Object.keys(errs).length) return;
-
-    // No backend yet: open the visitor's mail app with a pre-filled brief.
-    // To receive submissions directly, swap this for Formspree / EmailJS / your API.
-    const details = [
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      form.company && `Company: ${form.company}`,
-      picked.length > 0 && `Services: ${picked.join(', ')}`,
-      budget && `Budget: ${budget}`,
-    ].filter(Boolean);
-    const body = `${details.join('\n')}\n\n${form.message}`;
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`New project inquiry — ${form.name}`)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
-  };
-
-  const reset = () => {
-    setForm(EMPTY);
-    setPicked([]);
-    setBudget('');
-    setSent(false);
+    if (Object.keys(errs).length) {
+      letter.current.querySelector(errs.name ? '#name' : '#message').focus();
+      return;
+    }
+    const text = [
+      `Hello JAF-AURION, I’m ${form.name.trim()}.`,
+      form.needs.length && `I need: ${form.needs.join(', ')}`,
+      form.budget && `Budget: ${form.budget}`,
+      '',
+      form.message.trim(),
+    ].filter((l) => l !== 0 && l !== false && l !== null && l !== undefined).join('\n');
+    const url = how === 'whatsapp'
+      ? `${contact.whatsapp}?text=${encodeURIComponent(text)}`
+      : `mailto:${contact.email}?subject=${encodeURIComponent(`New project: ${form.name.trim()}`)}&body=${encodeURIComponent(text)}`;
+    setSent(how);
+    // the window has to open inside the click, or the browser blocks it
+    if (how === 'whatsapp') window.open(url, '_blank', 'noopener');
+    else setTimeout(() => { window.location.href = url; }, still() ? 0 : 900);
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden pt-8">
-      {/* kinetic CTA */}
-      <div aria-hidden className="border-y border-white/10 py-5 sm:py-8">
-        <Marquee duration={30}>
-          {['Let’s build', 'something', 'extraordinary'].map((w, i) => (
-            <span key={w} className="flex items-center">
-              <span
-                className={`px-5 text-[17vw] leading-[1.05] sm:px-8 sm:text-[10vw] ${
-                  i === 1 ? 'serif-accent text-glow' : i === 2 ? 'text-outline font-display font-semibold tracking-[-0.04em]' : 'text-chrome font-display font-semibold tracking-[-0.04em]'
-                }`}
-              >
-                {w}
-              </span>
-              <JABadge title="" className="mx-3 h-[9vw] w-[9vw] sm:h-[5vw] sm:w-[5vw]" />
-            </span>
-          ))}
-        </Marquee>
-      </div>
-
-      <div aria-hidden className="pointer-events-none absolute bottom-0 left-1/2 h-[50rem] w-[80rem] -translate-x-1/2 bg-[radial-gradient(ellipse_at_bottom,rgba(31,123,255,0.22),transparent_65%)]" />
-
-      <div className="container-x relative grid gap-12 py-20 sm:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <div>
-          <SectionHeading
-            label="Contact"
-            title={[{ text: 'Tell us about' }, { br: true }, { text: 'your', className: '' }, { text: 'idea.', className: 'serif-accent text-glow pr-[0.05em]' }]}
-            desc="Share a few details and we'll come back within 24 hours with ideas, a timeline and a clear quote. No pressure, no jargon."
-          />
-
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-            {contactChannels.map(({ icon: Icon, label, value, href }, i) => {
-              const inner = (
-                <>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-glow-200 transition-colors duration-500 group-hover:bg-white group-hover:text-ink">
-                    <Icon size={20} weight="duotone" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[12px] text-chrome-400">{label}</span>
-                    <span className="mt-0.5 block break-words text-[15px] font-medium leading-snug text-white">{value}</span>
-                  </span>
-                </>
-              );
-              const cls = 'group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-colors duration-300 hover:border-white/25';
-              return (
-                <motion.li
-                  key={label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, ease: EASE_EXPO, delay: i * 0.08 }}
-                >
-                  {href ? (
-                    <a href={href} className={cls} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-                      {inner}
-                    </a>
-                  ) : (
-                    <div className={cls}>{inner}</div>
-                  )}
-                </motion.li>
-              );
-            })}
+    <section id="contact" className="contact" data-tone="dark">
+      <GuillocheArt paint={back} className="contact-art" />
+      <div className="wrap contact-in">
+        <div className="contact-text">
+          <h2>Tell us what you need built</h2>
+          <p>Write a few lines and send them on WhatsApp or by email. You get ideas, a timeline and a clear price within 24 hours.</p>
+          <ul className="channels">
+            <li><a href={contact.whatsapp} target="_blank" rel="noreferrer"><span>WhatsApp or call</span>{contact.phone}</a></li>
+            <li><a href={`mailto:${contact.email}`}><span>Email</span>{contact.email}</a></li>
+            <li><a href={contact.instagram} target="_blank" rel="noreferrer"><span>Instagram</span>{contact.instagramHandle}</a></li>
           </ul>
         </div>
 
-        <motion.div
-          className="relative rounded-[30px] border border-white/10 bg-navy-950 p-5 shadow-[0_40px_120px_-40px_rgba(31,123,255,0.5)] sm:p-8"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 1, ease: EASE_EXPO }}
-        >
-          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[30px]">
-            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(31,123,255,0.3),transparent_65%)]" />
+        <form className={`letter ${sent ? 'is-sent' : ''}`} ref={letter} onSubmit={send('whatsapp')} noValidate>
+          <div className="field">
+            <label htmlFor="name">Your name</label>
+            <input id="name" autoComplete="name" value={form.name} onChange={(e) => set('name', e.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-e' : undefined} />
+            {errors.name && <p className="error" id="name-e">{errors.name}</p>}
           </div>
-          <AnimatePresence mode="wait" initial={false}>
-            {sent ? (
-              <motion.div
-                key="sent"
-                className="relative flex min-h-[480px] flex-col items-center justify-center text-center"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.6, ease: EASE_EXPO }}
-              >
-                <motion.span
-                  className="grid h-20 w-20 place-items-center rounded-full bg-white text-aurion"
-                  initial={{ scale: 0, rotate: -90 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ type: 'spring', stiffness: 220, damping: 14, delay: 0.1 }}
-                >
-                  <CheckCircle size={40} weight="fill" />
-                </motion.span>
-                <h3 className="mt-6 font-display text-3xl font-semibold tracking-tight text-white">Your brief is ready.</h3>
-                <p className="mt-3 max-w-sm text-[15px] text-chrome-300">We opened your email app with everything filled in. Hit send and we'll be in touch within 24 hours.</p>
-                <button type="button" onClick={reset} className="mt-8 inline-flex items-center gap-2 text-[14px] text-glow-200 hover:text-white">
-                  <ArrowClockwise size={16} /> Start another inquiry
-                </button>
-              </motion.div>
-            ) : (
-              <motion.form key="form" onSubmit={submit} noValidate className="relative space-y-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <div className="flex items-center gap-2 text-[13px] text-chrome-300">
-                  <StarFour size={14} weight="fill" className="text-glow" /> Project brief · takes 1 minute
-                </div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field id="name" label="Your name" value={form.name} onChange={update} error={errors.name} autoComplete="name" />
-                  <Field id="email" label="Email address" type="email" inputMode="email" value={form.email} onChange={update} error={errors.email} autoComplete="email" />
-                </div>
-                <Field id="company" label="Company (optional)" value={form.company} onChange={update} autoComplete="organization" />
-
-                <fieldset>
-                  <legend className="mb-3 text-[13px] font-medium text-chrome-200">What do you need?</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {formServices.map((s) => (
-                      <Chip key={s} on={picked.includes(s)} onClick={() => toggle(s)}>
-                        {s}
-                      </Chip>
-                    ))}
-                  </div>
-                </fieldset>
-
-                <fieldset>
-                  <legend className="mb-3 text-[13px] font-medium text-chrome-200">Budget</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {budgets.map((b) => (
-                      <Chip key={b} on={budget === b} onClick={() => setBudget(budget === b ? '' : b)}>
-                        {b}
-                      </Chip>
-                    ))}
-                  </div>
-                </fieldset>
-
-                <Field id="message" label="Tell us about your project" textarea rows={5} value={form.message} onChange={update} error={errors.message} />
-
-                <div className="flex flex-col-reverse items-stretch justify-between gap-4 pt-2 sm:flex-row sm:items-center">
-                  <p className="text-[12px] text-chrome-400">We never share your details. No spam, ever.</p>
-                  <Button type="submit" icon={PaperPlaneTilt} size="lg" variant="light" magnetic={false}>
-                    Send inquiry
-                  </Button>
-                </div>
-              </motion.form>
-            )}
-          </AnimatePresence>
-        </motion.div>
+          <fieldset>
+            <legend>What do you need?</legend>
+            <div className="chips">
+              {formServices.map((s) => {
+                const on = form.needs.includes(s);
+                return <button key={s} type="button" aria-pressed={on} onClick={() => set('needs', on ? form.needs.filter((x) => x !== s) : [...form.needs, s])}>{s}</button>;
+              })}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Budget</legend>
+            <div className="chips">
+              {budgets.map((b) => <button key={b} type="button" aria-pressed={form.budget === b} onClick={() => set('budget', form.budget === b ? '' : b)}>{b}</button>)}
+            </div>
+          </fieldset>
+          <div className="field">
+            <label htmlFor="message">About the project</label>
+            <textarea id="message" rows={4} value={form.message} onChange={(e) => set('message', e.target.value)} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-e' : undefined} />
+            {errors.message && <p className="error" id="message-e">{errors.message}</p>}
+          </div>
+          <div className="letter-foot">
+            <div className="letter-send">
+              <button type="submit" className="btn btn-blue">Send on WhatsApp</button>
+              <button type="button" className="btn btn-paper" onClick={send('email')}>Send by email</button>
+              <p role="status">{sent === 'whatsapp' && 'Sealed. WhatsApp opened with your message, press send there.'}{sent === 'email' && 'Sealed. Your email app opens with the message, press send there.'}</p>
+            </div>
+            <div className="stamp" aria-hidden="true">
+              <svg viewBox="0 0 100 100">{done.map((d, i) => <circle key={i} cx="50" cy="50" r="47" pathLength="100" className={d ? 'on' : ''} style={{ transform: `rotate(${i * 90 - 88}deg)` }} />)}</svg>
+              <Seal />
+            </div>
+          </div>
+        </form>
       </div>
     </section>
   );

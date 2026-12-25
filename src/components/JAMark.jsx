@@ -17,8 +17,8 @@ export const JA_VIEWBOX = `-6 -4 ${JA_W + 12} 108`;
 export default function JAMark({ className = '', color = 'currentColor', title = 'JAF-AURION' }) {
   const id = useId().replace(/:/g, '');
   return (
-    <svg viewBox={JA_VIEWBOX} className={className} role="img" aria-labelledby={`${id}-t`}>
-      <title id={`${id}-t`}>{title}</title>
+    <svg viewBox={JA_VIEWBOX} className={className} {...(title ? { role: 'img', 'aria-labelledby': `${id}-t` } : { 'aria-hidden': true })}>
+      {title && <title id={`${id}-t`}>{title}</title>}
       <path d={JA_D} fill={color} />
     </svg>
   );
